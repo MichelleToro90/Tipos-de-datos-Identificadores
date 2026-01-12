@@ -1,0 +1,95 @@
+"""
+===============================================
+PROGRAMA: Cálculo del Área de un Rectángulo
+AUTOR: Estefany Toro
+MATERIA: Programación
+TEMA: Tipos de Datos e Identificadores
+FECHA: 2026
+DESCRIPCIÓN:
+Programa en Python con interfaz gráfica que
+calcula el área de un rectángulo a partir del
+largo y ancho ingresados por el usuario.
+===============================================
+"""
+
+import tkinter as tk
+from tkinter import messagebox
+
+
+def calculate_area():
+    try:
+        rectangle_length = float(entry_length.get())
+        rectangle_width = float(entry_width.get())
+
+        rectangle_area = rectangle_length * rectangle_width
+        is_large_area = rectangle_area > 50
+
+        result_text = f"Área del rectángulo: {rectangle_area:.2f}\n"
+
+        if is_large_area:
+            result_text += "El área es considerada grande."
+        else:
+            result_text += "El área es considerada pequeña."
+
+        label_result.config(text=result_text)
+
+    except ValueError:
+        messagebox.showerror(
+            "Error",
+            "Por favor ingrese valores numéricos válidos."
+        )
+
+
+def clear_fields():
+    entry_length.delete(0, tk.END)
+    entry_width.delete(0, tk.END)
+    label_result.config(text="")
+
+
+# Ventana principal
+window = tk.Tk()
+window.title("Área de un Rectángulo")
+window.geometry("360x280")
+window.resizable(False, False)
+
+# Título
+label_title = tk.Label(
+    window,
+    text="Cálculo del Área del Rectángulo",
+    font=("Arial", 12, "bold")
+)
+label_title.pack(pady=10)
+
+# Largo
+label_length = tk.Label(window, text="Ingrese el largo del rectángulo:")
+label_length.pack()
+entry_length = tk.Entry(window)
+entry_length.pack(pady=5)
+
+# Ancho
+label_width = tk.Label(window, text="Ingrese el ancho del rectángulo:")
+label_width.pack()
+entry_width = tk.Entry(window)
+entry_width.pack(pady=5)
+
+# Botones
+button_calculate = tk.Button(
+    window,
+    text="Calcular Área",
+    command=calculate_area
+)
+button_calculate.pack(pady=5)
+
+button_clear = tk.Button(
+    window,
+    text="Limpiar",
+    command=clear_fields
+)
+button_clear.pack(pady=5)
+
+# Resultado
+label_result = tk.Label(window, text="", font=("Arial", 10))
+label_result.pack(pady=10)
+
+# Ejecutar aplicación
+window.mainloop()
