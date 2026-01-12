@@ -67,7 +67,7 @@ La aplicación incluye:
 
 ## 👩‍💻 Autor
 **Estefany Toro**  
-Estudiante de Programación  
+Estudiante de Tecnologias de la Informacion
 
 ---
 
